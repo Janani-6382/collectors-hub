@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Named palette — "Vitrine" (museum display-case) direction */
+  --color-vitrine-950: #10201A;
+  --color-vitrine-900: #16241C;
+  --color-vitrine-800: #1C2E24;
+  --color-vitrine-700: #24392D;
+  --color-vitrine-600: #33503F;
+  --color-vitrine-500: #4A6D58;
+
+  --color-ledger-100: #F2ECD9;
+  --color-ledger-50: #FFFDF7;
+  --color-ledger-200: #E4DBC0;
+
+  --color-ink-900: #1B1E17;
+  --color-ink-700: #3A3F33;
+
+  --color-brass-500: #C9A227;
+  --color-brass-600: #A87B2E;
+  --color-brass-300: #E4C56B;
+
+  --color-rust-500: #B4432D;
+  --color-rust-600: #96351F;
+
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-tag: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-ledger-100);
+  color: var(--color-ink-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.dark {
+  background-color: var(--color-vitrine-950);
+  color: var(--color-ledger-100);
+}
+
+::selection {
+  background-color: var(--color-brass-500);
+  color: var(--color-vitrine-950);
+}
+
+/* Focus visibility — accessibility floor */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-brass-500);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Specimen-tag notch — the signature visual motif used on item cards */
+.specimen-notch {
+  position: relative;
+}
+.specimen-notch::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  border-radius: 50%;
+  border: 1px solid var(--tag-border, rgba(0,0,0,0.15));
+  transform: translateX(-50%);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-brass-500);
+  border-radius: 4px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--sk-base, #E4DBC0) 25%, var(--sk-shine, #F2ECD9) 37%, var(--sk-base, #E4DBC0) 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.dark .skeleton {
+  --sk-base: #1C2E24;
+  --sk-shine: #24392D;
+}
